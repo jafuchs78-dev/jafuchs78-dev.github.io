@@ -1,0 +1,691 @@
+<title>AI Law Register</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:"DIN Pro";src:url("fonts/DINPro-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"DIN Pro";src:url("fonts/DINPro-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DIN Pro";src:url("fonts/DINPro-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"DIN Pro";src:url("fonts/DINPro-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"DIN Pro Cond";src:url("fonts/DINPro-Cond-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+:root{
+  color-scheme:light;
+    --berry:#ee0c5d;--gravitas:#41273c;--clay:#f2f2f2;--black:#231f20;
+  --berry-dark:#b70d4e;--orange:#ff3312;--purple:#741984;--yellow:#fcb117;
+  --berry-click:#e40c5b;--white:#fff;
+    --grey-50:#f8f7f8;--grey-200:#e3e0e2;--grey-400:#b3adb1;--grey-600:#6d5e67;
+    --inforce:var(--berry);--partly:var(--berry-dark);--enacted:var(--purple);--draft:var(--yellow);--none:var(--grey-400);
+  --font:"DIN Pro",Arial,Helvetica,sans-serif;--cond:"DIN Pro Cond","DIN Pro",Arial,Helvetica,sans-serif;--mono:Consolas,ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font:300 16px/1.5 var(--font);overflow-x:hidden}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--black)}
+b,strong{font-weight:700}
+:focus-visible{outline:none;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--berry)}
+::selection{background:var(--berry);color:#fff}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--white)}
+.eb{font:500 12px/1.4 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--grey-600);display:flex;gap:10px;align-items:center}
+.eb::before{content:"";width:8px;height:8px;background:var(--berry);flex:none}
+.prog{display:none}
+@supports (animation-timeline:scroll()){
+  .prog{display:block;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;z-index:11;transform-origin:0 50%;background:var(--berry);animation:grow linear both;animation-timeline:scroll(root)}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+.mast{border-bottom:1px solid var(--grey-200)}
+.mast .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.mast img{width:220px;height:auto;display:block;margin:-20px 0 -20px -17px}
+.mast .eb{flex-wrap:wrap;justify-content:flex-end;text-align:right}
+
+.hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px 48px;align-items:center;padding-block:56px 48px}
+h1{font:700 clamp(64px,10.5vw,148px)/.86 var(--cond);letter-spacing:-.01em;margin:22px 0 0;text-wrap:balance}
+h1 span{display:block}
+h1 .b{color:var(--berry)}
+.rule{width:96px;height:6px;background:var(--berry);margin-top:30px}
+.dek{max-width:40ch;margin:22px 0 0;font-size:21px;line-height:1.45;text-wrap:pretty}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:end}
+.globe canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:6px;font:400 13px var(--font);color:var(--grey-600)}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.legend i{width:10px;height:10px;background:var(--c)}
+.legend i.h{background:#fff;box-shadow:inset 0 0 0 2px var(--grey-600)}
+.hint{text-align:center;font:400 12px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--grey-600);margin-top:8px}
+
+.band{background:var(--gravitas);color:#fff}
+.band .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center;padding-block:44px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:20px 44px}
+.num b{display:block;font:700 clamp(60px,7vw,96px)/.9 var(--cond);font-variant-numeric:tabular-nums}
+.num:first-child b{color:#fff}
+.num:last-child b{color:#fff;border-bottom:6px solid var(--berry);padding-bottom:6px;display:inline-block}
+.num span{display:block;margin-top:10px;font:500 12px var(--font);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.tm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;align-items:center}
+.play{all:unset;box-sizing:border-box;cursor:pointer;width:56px;height:56px;display:grid;place-items:center;background:var(--berry-click);transition:background .15s var(--ease)}
+.play:hover{background:var(--berry-dark)}
+.play:focus-visible{box-shadow:0 0 0 2px var(--gravitas),0 0 0 4px #fff}
+.play i{width:16px;height:18px;margin-left:4px;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+.play.on i{margin-left:0;clip-path:polygon(0 0,36% 0,36% 100%,0 100%,0 0,64% 0,100% 0,100% 100%,64% 100%,64% 0)}
+.tmr b{display:block;font:700 34px/1 var(--cond);font-variant-numeric:tabular-nums}
+.tmr span{display:block;margin-top:4px;font:400 15px var(--font);color:#fff}
+.tmt{grid-column:1/-1;min-width:0}
+.hist{display:flex;align-items:flex-end;gap:1px;height:62px;margin-top:10px;padding-inline:10px;position:relative}
+.hist i{flex:1 1 0;min-width:0;height:var(--h);min-height:2px;background:rgba(255,255,255,.35);transition:background .15s var(--ease)}
+.hist i.fu{background:rgba(255,255,255,.16)}
+.hist i.on{background:var(--berry)}
+.hist i.cur{background:#fff}
+.tday{position:absolute;left:calc(10px + (100% - 20px)*var(--x));top:-6px;bottom:0;width:1px;background:#fff;pointer-events:none}
+.tday::before{content:"TODAY";position:absolute;bottom:100%;left:0;transform:translateX(-50%);font:500 10px var(--font);letter-spacing:.14em;color:#fff;padding-bottom:2px}
+#tms{-webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;margin:0;background:transparent;cursor:pointer}
+#tms::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--berry) var(--p,70%),rgba(255,255,255,.3) var(--p,70%))}
+#tms::-moz-range-track{height:4px;background:linear-gradient(90deg,var(--berry) var(--p,70%),rgba(255,255,255,.3) var(--p,70%))}
+#tms::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;background:#fff;border:3px solid var(--berry);border-radius:0}
+#tms::-moz-range-thumb{width:12px;height:12px;background:#fff;border:3px solid var(--berry);border-radius:0}
+#tms:focus-visible{box-shadow:none;outline:2px solid #fff;outline-offset:4px}
+.yrs{display:flex;padding-inline:10px;font:400 12px var(--font);letter-spacing:.06em;color:#fff}
+.yrs span{flex:12 1 0;min-width:0}.yrs span:last-child{flex-grow:8}
+.tmh{grid-column:1/-1;margin:4px 0 0;font-size:14px;line-height:1.45;color:#fff;max-width:62ch}
+
+section{padding-block:72px 0}
+h2{font:700 clamp(36px,4.6vw,56px)/1 var(--font);letter-spacing:-.01em;margin:14px 0 0;text-wrap:balance}
+.sh{margin:14px 0 30px;font-size:18px;max-width:62ch}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .rv{animation:fade linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  @keyframes fade{from{opacity:0}}
+}}
+
+.meter{display:flex;gap:3px;height:10px}
+.meter i{flex-basis:0;min-width:8px;background:var(--c)}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;padding:22px 20px 20px;position:relative;min-width:0;background:#fff;border:1px solid var(--grey-200);border-top:6px solid var(--c);transition:background .15s var(--ease),border-color .15s var(--ease)}
+.card b{font:700 76px/.85 var(--cond);color:var(--black);font-variant-numeric:tabular-nums}
+.card[data-s="In force"] b{color:var(--berry)}
+.card strong{font:700 19px/1.15 var(--font);margin-top:8px}
+.card span{font-size:15px;line-height:1.4}
+.card:hover{background:var(--grey-50);border-color:var(--grey-400);border-top-color:var(--c)}
+.card[aria-pressed="true"]{background:var(--clay);border-color:var(--black);border-top-color:var(--c)}
+.cards.on .card[aria-pressed="false"]{opacity:.5}
+
+.cd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px 44px;align-items:center;margin-bottom:56px}
+.cdn{display:flex;gap:8px}
+.cdn div{display:grid;justify-items:center;gap:10px;min-width:clamp(74px,10vw,140px)}
+.cdn b{display:block;width:100%;box-sizing:border-box;padding:18px 10px 14px;text-align:center;background:var(--berry);color:#fff;font:700 clamp(56px,8.5vw,120px)/.8 var(--cond);font-variant-numeric:tabular-nums}
+.cdn span{font:500 12px var(--font);letter-spacing:.14em;text-transform:uppercase}
+.cd p{margin:0;font-size:18px;max-width:44ch;text-wrap:pretty}
+.cd p strong{display:block;font:700 26px/1.1 var(--font);margin-bottom:8px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);overflow-x:auto;position:relative;padding-bottom:8px}
+.stop{position:relative;padding:34px 18px 0 0;min-width:0;border-top:3px solid var(--black)}
+.stop::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;background:#fff;border:3px solid var(--black);box-sizing:border-box}
+.stop.nx{border-top-color:var(--berry)}
+.stop.nx::before{background:var(--berry);border-color:var(--berry)}
+.stop.past{opacity:.5}
+.stop small{display:block;font:500 12px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--grey-600);margin-bottom:8px}
+.stop.nx small{color:var(--black)}
+.stop time{font:700 34px/.95 var(--cond);display:block;white-space:nowrap}
+.stop ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;line-height:1.35}
+.stop li b{display:block;font-weight:700}
+
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{background:var(--clay);padding:22px 24px;min-width:0;border-top:6px solid var(--berry)}
+.note h3{font:700 19px var(--font);margin:0 0 8px}
+.note p{margin:0;font-size:16px;text-wrap:pretty}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#fff;border-block:1px solid var(--grey-200);margin-top:34px}
+.bar .in{display:grid;gap:10px;padding-block:12px}
+.r1{display:flex;gap:16px;align-items:center;min-width:0}
+.r2{display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:wrap}
+.qw{position:relative;flex:1 1 auto;min-width:0;display:flex}
+#q{flex:1 1 auto;min-width:0;font:300 17px var(--font);color:var(--black);padding:11px 14px;border:1px solid var(--grey-400);border-radius:0;background:#fff}
+#q::placeholder{color:var(--grey-600)}
+#q:focus{outline:none;border-color:var(--black);box-shadow:0 0 0 1px var(--black)}
+.qw kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:400 12px var(--mono);color:var(--grey-600);border:1px solid var(--grey-400);padding:1px 7px;pointer-events:none}
+#q:focus+kbd,#q:not(:placeholder-shown)+kbd{display:none}
+@media (hover:none){.qw kbd{display:none}}
+.count{font:400 14px var(--font);white-space:nowrap;flex:none}
+.clr{all:unset;cursor:pointer;flex:none;font:500 14px var(--font);color:var(--black);padding:4px 0;border-bottom:2px solid var(--berry)}
+.clr:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--berry)}
+.r2 button{all:unset;cursor:pointer;flex:none;white-space:nowrap;display:inline-flex;gap:7px;align-items:center;font:400 14px/1 var(--font);padding:8px 10px;border:1px solid var(--grey-400);color:var(--black);transition:background .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.r2 button i{width:10px;height:10px;background:var(--c)}
+.r2 button i.h{background:#fff;box-shadow:inset 0 0 0 2px var(--grey-600)}
+.r2 button:hover{border-color:var(--black)}
+.r2 button[aria-pressed="true"]{background:var(--gravitas);border-color:var(--gravitas);color:#fff}
+.r2 button[aria-pressed="true"] i{box-shadow:0 0 0 1px #fff}
+.r2 button b{font:700 12px var(--font);background:var(--berry-click);color:#fff;padding:2px 6px}
+.sep{flex:none;width:1px;height:22px;background:var(--grey-200);margin-inline:8px}
+
+.led{padding-block:0 30px;border-bottom:1px solid var(--grey-200)}
+details{border-top:1px solid var(--grey-200);--c:var(--none);position:relative}
+details:first-child{border-top:0}
+details::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c);opacity:0;transition:opacity .15s var(--ease)}
+details:hover::before,details[open]::before{opacity:1}
+details[open]{background:var(--grey-50)}
+details::details-content{block-size:0;overflow:clip;transition:block-size .2s var(--ease),content-visibility .2s allow-discrete}
+details[open]::details-content{block-size:auto}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(170px,280px) minmax(0,1fr) auto 22px;gap:20px;align-items:center;padding:20px 10px 20px 20px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--grey-50)}
+.jur{font:700 22px/1.1 var(--font);min-width:0}
+.jur small{display:block;font:500 11px/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--grey-600);margin-top:7px}
+.law{min-width:0;font:400 17px/1.35 var(--font);text-wrap:pretty}
+.law small{display:block;font:300 14px/1.4 var(--font);color:var(--grey-600);margin-top:3px}
+.pill{display:inline-flex;gap:8px;align-items:center;font:500 13px/1 var(--font);padding:7px 10px;border:1px solid var(--grey-400);white-space:nowrap;background:#fff}
+.pill::before{content:"";width:10px;height:10px;background:var(--c);flex:none}
+details[data-st="No AI law"] .pill::before{background:#fff;box-shadow:inset 0 0 0 2px var(--grey-600)}
+.plus{width:22px;height:22px;position:relative;transition:transform .2s var(--ease)}
+.plus::before,.plus::after{content:"";position:absolute;left:3px;right:3px;top:10px;height:2px;background:var(--black)}
+.plus::after{transform:rotate(90deg)}
+details[open] .plus{transform:rotate(45deg)}
+details.cont{border-top-color:transparent}
+details.cont .jur{visibility:hidden;height:0;overflow:hidden}
+details.cont>summary{padding-block:14px;background-image:linear-gradient(var(--grey-200),var(--grey-200));background-size:calc(100% - 320px) 1px;background-position:100% 0;background-repeat:no-repeat}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1fr);gap:20px 36px;padding:4px 42px 28px 20px}
+.body>div{min-width:0}
+.body h3{font:500 12px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--grey-600);margin:0 0 8px}
+.body p{margin:0;font-size:16px;line-height:1.5;text-wrap:pretty}
+.dates{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px;line-height:1.45}
+.dates li{padding-left:16px;position:relative}
+.dates li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:var(--berry)}
+.dates b{font-weight:700}
+.src{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px;border-top:1px solid var(--grey-200);padding-top:16px}
+.src a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font:500 15px var(--font);color:#fff;background:var(--berry-click);padding:10px 16px;transition:background .15s var(--ease)}
+.src a:hover{background:var(--berry-dark)}
+.pin{all:unset;cursor:pointer;font:500 15px var(--font);padding:9px 15px;border:1px solid var(--black);transition:background .15s var(--ease),color .15s var(--ease)}
+.pin:hover{background:var(--clay)}
+.pin[aria-pressed="true"]{background:var(--gravitas);color:#fff;border-color:var(--gravitas)}
+.pin:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--berry)}
+.empty{padding:60px 0;text-align:center;font-size:18px}
+.empty b{display:block;font:700 40px/1 var(--font);margin-bottom:10px}
+.empty .clr{margin-top:14px;font-size:16px}
+
+.dock{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:18px;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:12px 12px 12px 22px;color:#fff;background:var(--gravitas);border-top:4px solid var(--berry)}
+.dkc{display:flex;align-items:baseline;gap:8px;flex:none}
+.dkc b{font:700 40px/.8 var(--cond);font-variant-numeric:tabular-nums}
+.dkc span{font:500 13px var(--font);letter-spacing:.14em;text-transform:uppercase}
+.dkt{min-width:0;display:grid;gap:2px;font-size:15px;line-height:1.3}
+.dkt strong{font-weight:500}
+.dock button{all:unset;cursor:pointer;flex:none;box-sizing:border-box}
+#dkv{font:500 15px var(--font);background:#fff;color:var(--black);padding:11px 18px;transition:background .15s var(--ease)}
+#dkv:hover{background:var(--clay)}
+#dkx{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.6);font-size:17px;line-height:1}
+#dkx:hover{background:rgba(255,255,255,.12)}
+.dock button:focus-visible{box-shadow:0 0 0 2px var(--gravitas),0 0 0 4px #fff}
+
+footer{margin-top:72px;background:var(--gravitas);color:#fff}
+footer .in{padding-block:48px 56px;display:grid;gap:32px}
+footer img{width:170px;height:auto;display:block;margin:-16px 0 -16px -14px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 60px;font-size:15px}
+.foot h3{font:700 17px var(--font);margin:0 0 10px}
+.foot p{margin:0 0 10px;max-width:62ch;text-wrap:pretty}
+.foot ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.foot a{color:#fff;text-decoration:underline;text-decoration-color:var(--berry);text-decoration-thickness:2px;text-underline-offset:4px}
+
+@media (min-width:1600px){
+  .in{max-width:min(1560px,86vw)}
+  .eb{font-size:14px}
+  .eb::before{width:10px;height:10px}
+  .mast .in{padding-block:22px}
+  .mast img{width:270px;margin:-25px 0 -25px -21px}
+  .hero .in{gap:32px 72px;padding-block:72px 64px}
+  h1{font-size:clamp(148px,10.5vw,196px)}
+  .rule{width:120px;height:8px;margin-top:36px}
+  .dek{font-size:26px;margin-top:28px}
+  .globe{max-width:660px}
+  .legend{font-size:15px;gap:8px 20px}
+  .legend i{width:12px;height:12px}
+  .hint{font-size:13px}
+  .band .in{padding-block:56px}
+  .num b{font-size:clamp(96px,7vw,124px)}
+  .num span{font-size:14px}
+  .play{width:66px;height:66px}
+  .tmr b{font-size:42px}
+  .tmr span{font-size:17px}
+  .hist{height:76px}
+  .yrs{font-size:14px}
+  .tmh{font-size:16px}
+  section{padding-top:92px}
+  h2{font-size:clamp(56px,4.6vw,72px)}
+  .eb+h2{margin-top:18px}
+  .sh{font-size:21px;margin-bottom:36px}
+  .card{padding:28px 24px 24px}
+  .card b{font-size:96px}
+  .card strong{font-size:22px}
+  .card span{font-size:17px}
+  .cdn div{min-width:clamp(140px,9vw,170px)}
+  .cdn b{font-size:clamp(120px,8vw,148px)}
+  .cdn span{font-size:14px}
+  .cd p{font-size:21px}
+  .cd p strong{font-size:31px}
+  .rail{grid-auto-columns:minmax(240px,1fr)}
+  .stop small{font-size:14px}
+  .stop time{font-size:42px}
+  .stop ul{font-size:17px}
+  .note{padding:28px 30px}
+  .note h3{font-size:22px}
+  .note p{font-size:18px}
+  #q{font-size:19px;padding:13px 16px}
+  .count,.clr{font-size:16px}
+  .r2 button{font-size:16px;padding:10px 12px}
+  summary{grid-template-columns:minmax(200px,340px) minmax(0,1fr) auto 24px;gap:24px;padding:24px 12px 24px 22px}
+  details.cont>summary{padding-block:16px;background-size:calc(100% - 386px) 1px}
+  .jur{font-size:26px}
+  .jur small{font-size:13px}
+  .law{font-size:20px}
+  .law small{font-size:16px}
+  .pill{font-size:15px;padding:8px 12px}
+  .body{gap:24px 44px;padding:6px 48px 32px 22px}
+  .body h3{font-size:14px}
+  .body p{font-size:18px}
+  .dates{font-size:17px}
+  .src{font-size:16px}
+  .src a,.pin{font-size:17px}
+  .dkt,#dkv{font-size:17px}
+  footer .in{padding-block:60px 68px}
+  footer img{width:210px;margin:-20px 0 -20px -17px}
+  .foot{font-size:18px}
+  .foot h3{font-size:21px}
+}
+@media (min-width:2200px){
+  .in{max-width:min(1800px,84vw)}
+  .mast img{width:300px;margin:-28px 0 -28px -23px}
+  h1{font-size:clamp(196px,10vw,228px)}
+  .dek{font-size:29px}
+  .globe{max-width:760px}
+  .legend{font-size:16px}
+  .tmh{font-size:17px}
+  h2{font-size:80px}
+  .sh,.cd p{font-size:23px}
+  .card span,.stop ul{font-size:18px}
+  .note p,.body p,.foot{font-size:20px}
+  .jur{font-size:29px}
+  .law{font-size:22px}
+  .law small{font-size:17px}
+  .dates{font-size:18px}
+  footer img{width:240px;margin:-23px 0 -23px -19px}
+}
+@media (max-width:1000px){
+  .cards{grid-template-columns:1fr;gap:8px}
+  .card{grid-template-columns:80px minmax(0,1fr);column-gap:16px;padding:16px 18px;align-items:start}
+  .card b{grid-row:1/3;font-size:60px}
+  .card strong{margin-top:2px}
+  .band .in{grid-template-columns:1fr}
+  .rail{grid-auto-flow:row;grid-auto-columns:auto}
+  .stop{border-top:0;border-left:3px solid var(--black);padding:0 0 28px 30px}
+  .stop.nx{border-left-color:var(--berry)}
+  .stop::before{top:0;left:-9px}
+  .cd{grid-template-columns:1fr;margin-bottom:40px}
+  .cdn{gap:6px}
+  .cdn div{flex:1 1 0;min-width:0}
+  .cdn span{font-size:10px;letter-spacing:.1em}
+}
+@media (max-width:860px){
+  section{padding-top:56px}
+  .hero .in{grid-template-columns:1fr;padding-block:36px 28px}
+  .globe{justify-self:center;max-width:460px}
+  .dek{font-size:19px}
+  .nums{gap:16px 28px}
+  .num span{letter-spacing:.1em}
+  .notes{grid-template-columns:1fr}
+  .r2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+  .r2::-webkit-scrollbar{display:none}
+  summary{grid-template-columns:minmax(0,1fr) 22px;gap:8px 12px;align-items:start;padding:18px 6px 18px 16px}
+  .jur,.law,.pill{grid-column:1}
+  .pill{justify-self:start;margin-top:4px}
+  .plus{grid-column:2;grid-row:1;margin-top:2px}
+  details.cont .jur{display:none}
+  details.cont>summary{background-size:calc(100% - 16px) 1px}
+  .body{grid-template-columns:1fr;padding:2px 14px 24px 16px;gap:18px}
+  .dock{padding:12px;gap:12px;border-top-width:4px}
+  .dkc span,.dkt span{display:none}
+  .dkt{flex:1 1 0;font-size:14px}
+  .foot{grid-template-columns:1fr}
+  .mast .eb .up{display:none}
+  .mast img{width:170px;margin:-16px 0 -16px -13px}
+  .qw kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="prog" aria-hidden="true"></div>
+<div class="mast"><div class="in">
+<img src="logo-checkpoint-color.svg" alt="Check Point" width="220" height="70">
+<div class="eb">AI Law Register<span class="up"> · Updated December 2026</span></div>
+</div></div>
+
+<header class="hero"><div class="in">
+<div>
+<h1><span>AI Law</span><span class="b">Register</span></h1>
+<div class="rule" aria-hidden="true"></div>
+<p class="dek">Laws and regulations around AI are changing constantly. We searched the world's main jurisdictions for binding AI laws, enacted laws not yet in force, major bills, and places with no AI law. Check back often. Not legal advice.</p>
+</div>
+<div>
+<div class="globe"><canvas id="g" tabindex="0" role="img" aria-label="A globe. Each marker is a jurisdiction, colored by the status of its AI law and named in the register below. Drag or use the arrow keys to turn it. Select a marker to add that place to your list."></canvas></div>
+<div class="legend" aria-hidden="true"><span><i style="--c:var(--inforce)"></i>In force</span><span><i style="--c:var(--partly)"></i>Partly in force</span><span><i style="--c:var(--enacted)"></i>Enacted</span><span><i style="--c:var(--draft)"></i>Draft</span><span><i class="h"></i>No AI law</span></div>
+<div class="hint">Drag to turn the globe · Select a marker to add a place</div>
+</div>
+</div></header>
+
+<div class="band"><div class="in">
+<div class="nums">
+<div class="num"><b id="n1">59</b><span>Entries</span></div>
+<div class="num"><b id="n2">41</b><span>Jurisdictions</span></div>
+<div class="num"><b id="n3">27</b><span id="n3l">Binding laws in force</span></div>
+</div>
+<div class="tm" id="tm">
+<button type="button" class="play" id="play" aria-label="Play the timeline"><i></i></button>
+<div class="tmr"><b id="tml">Today</b><span id="tmc">27 binding laws in force</span></div>
+<div class="tmt"><div class="hist" id="hist" aria-hidden="true"></div><input id="tms" type="range" min="0" max="67" step="1" value="46" aria-label="Move through time, month by month"><div class="yrs" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span><span>2028</span></div></div>
+<p class="tmh">Press play to watch the markers come on. Each bar is one month, and its height is the number of entries that first applied in that month. The count includes only laws that put binding duties on companies. It leaves out promotion laws, guidance, and changes counted under their main law.</p>
+</div>
+</div></div>
+
+<section><div class="in">
+<div class="eb rv">Status</div>
+<h2 class="rv">Where the Law Stands</h2>
+<p class="sh rv">Every entry in the register, by status. Select a status to filter the list.</p>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section id="dates"><div class="in">
+<div class="eb rv">Timeline</div>
+<h2 class="rv">What Starts Next</h2>
+<p class="sh rv">Dates already fixed in the laws below.</p>
+<div class="cd" id="cd" hidden>
+<div class="cdn" role="timer" aria-label="Time until the next fixed date"><div><b id="cdd">00</b><span>Days</span></div><div><b id="cdh">00</b><span>Hours</span></div><div><b id="cdm">00</b><span>Minutes</span></div><div><b id="cds">00</b><span>Seconds</span></div></div>
+<p><strong id="cdt"></strong><span id="cdw"></span></p>
+</div>
+<div class="rail" id="rail"></div>
+</div></section>
+
+<section><div class="in">
+<div class="eb rv">Register</div>
+<h2 class="rv">The Full Register</h2>
+<p class="sh rv">Select a line to open its dates, coverage, penalty, and source.</p>
+<div class="notes">
+<div class="note"><h3>Read Before Use</h3><p>This covers main jurisdictions, not every country. Every detail was checked against official texts. This is not legal advice, just information.</p></div>
+<div class="note"><h3>Not Covered Yet</h3><p>EU member states other than Italy and Germany. Canadian provinces other than Ontario and Quebec. Argentina, and most of Africa and the Middle East. US states other than the 9 listed. <b>A missing jurisdiction means “not checked.” It does not mean “no law.”</b></p></div>
+</div>
+</div></section>
+
+<div class="bar" id="reg"><div class="in">
+<div class="r1"><span class="qw"><input id="q" type="search" placeholder="Search a country, a law, or a topic" aria-label="Search the register" autocomplete="off"><kbd aria-hidden="true">/</kbd></span><button type="button" class="clr" id="clr" hidden>Clear filters</button><span class="count" id="n" aria-live="polite"></span></div>
+<div class="r2"><button type="button" id="mchip" aria-pressed="false" hidden>My places <b id="mcn">0</b></button><span class="sep" id="msep" aria-hidden="true" hidden></span><span id="regions" role="group" aria-label="Filter by region" style="display:contents"></span><span class="sep" aria-hidden="true"></span><span id="stats" role="group" aria-label="Filter by status" style="display:contents"></span></div>
+</div></div>
+<main class="in"><div class="led" id="b"></div></main>
+
+<div class="dock" id="dock" role="region" aria-label="My places" hidden>
+<div class="dkc"><b id="dkn">0</b><span id="dkp">places</span></div>
+<div class="dkt"><strong id="dks"></strong><span id="dkd"></span></div>
+<button type="button" id="dkv">Show my entries</button><button type="button" id="dkx" aria-label="Clear my places">✕</button>
+</div>
+
+<footer><div class="in">
+<img src="logo-checkpoint-reversed.svg" alt="Check Point" width="170" height="55">
+<div class="foot">
+<div><h3>How This Was Checked</h3><p>Compiled and checked against official texts, gazettes, and legislature and regulator sites. AI laws and regulations are frequently changing and evolving. This is not legal advice.</p><p>US states also passed many narrow AI measures in 2026. Only the main ones are listed here.</p></div>
+<div><h3>Other Trackers</h3><ul>
+<li><a href="https://iapp.org/resources/article/global-ai-legislation-tracker" target="_blank" rel="noopener">IAPP Global AI Law and Policy Tracker</a></li>
+<li><a href="https://intelligence.dlapiper.com/artificial-intelligence" target="_blank" rel="noopener">DLA Piper AI Laws of the World</a></li>
+<li><a href="https://www.ncsl.org/financial-services/artificial-intelligence-legislation-database" target="_blank" rel="noopener">NCSL AI Legislation Database</a></li>
+</ul></div>
+</div>
+</div></footer>
+<script>
+const R=[
+["European Union", "Europe", "AI Act, Regulation (EU) 2024/1689", "Comprehensive", "Partly in force", "Bans and AI literacy: 2 Feb 2025; general-purpose AI models: 2 Aug 2025; most other rules, including transparency (Art. 50): 2 Aug 2026 (marking of AI-generated content for systems already on the market: 2 Dec 2026); high-risk uses (Annex III): 2 Dec 2027; high-risk products (Annex I): 2 Aug 2028", "Risk-based rules for providers and deployers; banned practices; a duty on providers and deployers to take measures supporting staff AI literacy (softened by the 2026 Digital Omnibus); transparency for chatbots and deepfakes.", "Up to €35M or 7% of worldwide annual turnover, whichever is higher, for banned practices; up to €15M or 3% for most other breaches; up to €7.5M or 1% for misleading information to authorities; for SMEs the lower of the two applies (Art. 99). Providers of general-purpose AI models: up to €15M or 3%, imposed by the Commission (Art. 101)", "Primary", "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", "2025-02-02", "2028-08-02", 1],
+["European Union", "Europe", "Digital Omnibus on AI, Regulation (EU) 2026/1744", "Amendment", "In force", "Adopted 8 Jul 2026; published 24 Jul 2026; in force 27 Jul 2026; two new bans (intimate deepfakes made without consent, and child sexual abuse material): 2 Dec 2026", "Delays high-risk dates; changes AI literacy to “take measures to support”; extends SME relief to small mid-caps; adds two bans.", "Same as the AI Act, except that for small mid-caps the €15M/3% and €7.5M/1% fines are capped at whichever is lower (new Art. 99(6a))", "Primary", "https://eur-lex.europa.eu/eli/reg/2026/1744/oj", "2026-07-27", "", 0],
+["Italy", "Europe", "Law 132/2025 on artificial intelligence", "Targeted", "In force", "Law of 23 Sep 2025; in force 10 Oct 2025", "National rules alongside the EU AI Act: sector principles, new offense for harmful deepfakes, AI use as an aggravating circumstance.", "Harmful deepfakes: 1–5 years in prison (Criminal Code Art. 612-quater); AI-assisted market manipulation: 2–7 years in prison plus a fine up to €6M", "Primary", "https://www.normattiva.it/eli/id/2025/09/25/25G00143/CONSOLIDATED/20251023", "2025-10-10", "", 1],
+["United Kingdom", "Europe", "No dedicated AI law", "None", "No AI law", "Information Commissioner's Office (ICO) call for evidence on agentic AI closed 20 Nov 2026", "Existing regulators apply existing law (data protection, consumer, financial). The ICO is updating its automated decision-making guidance. An Artificial Superintelligence Bill, brought by an individual member rather than the government, is at an early stage.", "—", "Primary", "https://citizen-space.ico.org.uk/regulatory-risk/agentic-ai-call-for-evidence", "", "", 0],
+["Switzerland", "Europe", "No dedicated AI law; Federal Council approach of 12 Feb 2025 (to implement the Council of Europe AI Convention)", "Bill or plan", "No AI law", "Federal Council decided to ratify the Convention: 12 Feb 2025; signed: 27 Mar 2025; Federal Council progress report: 28 Oct 2026; consultation on a draft federal act planned: spring 2027", "The Federal Office of Justice is drafting a federal act on transparency, data protection, non-discrimination, supervision and risk assessment, with sector-specific changes where possible. The Federal Office of Communications (OFCOM) coordinates non-binding measures, including a guide for voluntary AI codes (Oct 2026).", "—", "Primary", "https://www.admin.ch/en/newnsb/s2TQiUUjrA5D", "", "", 0],
+["Germany", "Europe", "AI Market Surveillance and Innovation Promotion Act (KI-MIG), implementing the EU AI Act", "Targeted", "In force", "Signed 22 Jul 2026; published in the Federal Law Gazette (BGBl. 2026 I Nr. 223) on 28 Jul 2026; in force 29 Jul 2026", "The Federal Network Agency (Bundesnetzagentur) is the default market surveillance authority, single point of contact and complaints office; the financial regulator BaFin covers AI in regulated financial activity; existing product regulators cover Annex I products. Information and guidance for SMEs and others (§ 12); regulatory sandbox (§ 13).", "Up to €50,000 for listed national offenses (§ 15); AI Act Art. 99 fines apply otherwise; no fines on public bodies", "Primary", "https://www.gesetze-im-internet.de/ki-mig/BJNR0DF0B0026.html", "2026-07-29", "", 1],
+["United States (federal)", "North America", "No comprehensive federal AI law; Executive Order 14365", "None", "No AI law", "Executive order signed 11 Dec 2025; published in the Federal Register 16 Dec 2025 (90 FR 58499)", "The order directs a Justice Department task force to challenge state AI laws; on 13 Oct 2026 the Attorney General merged that task force into a new Justice Department Super Intelligence Task Force. The order does not itself void any state law; state laws stay enforceable unless a court rules otherwise. Federal AI statutes are narrow: the National Artificial Intelligence Initiative Act of 2020 (research and coordination) and the TAKE IT DOWN Act (2025), which requires platforms to remove nonconsensual intimate images, real or AI-made, within 48 hours of a request.", "—", "Primary", "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence", "", "", 0],
+["California (US)", "North America", "SB 53, Transparency in Frontier AI Act", "Targeted", "In force", "Signed 29 Sep 2025; in force 1 Jan 2026", "Frontier model developers: transparency and incident reporting; large developers (over $500M revenue) publish a safety framework; whistleblower protection.", "Up to $1M per violation (large frontier developers; enforced by the Attorney General only)", "Primary", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53", "2026-01-01", "", 1],
+["California (US)", "North America", "AB 2013, training-data transparency", "Targeted", "In force", "Signed 28 Sep 2024; disclosures due by 1 Jan 2026; court challenge pending (X.AI v. Bonta, argued 18 Nov 2026; injunction denied)", "Developers of generative AI systems released since 2022 must publish a high-level summary of their training data.", "None named in the law", "Primary", "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240AB2013", "2026-01-01", "", 1],
+["California (US)", "North America", "SB 942, AI Transparency Act (amended by AB 853 and SB 1000)", "Targeted", "Partly in force", "Providers 2 Aug 2026; SB 1000 changes 30 Sep 2026; large platforms and model hosts 1 Jan 2027; capture devices 1 Jan 2028", "AI content disclosure and provenance tools.", "$5,000 per violation, with each day counted as a separate violation; $50,000 for falsely claiming the assistive-technology exemption (until 1 Jan 2029)", "Primary", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853", "2026-08-02", "2028-01-01", 1],
+["California (US)", "North America", "SB 243, companion chatbots", "Targeted", "Partly in force", "Signed 13 Oct 2025; in force 1 Jan 2026 (California's default start date for new laws); annual reports to the Office of Suicide Prevention from 1 Jul 2027. SB 1119 (signed 10 Sep 2026) removes the extra duties for users known to be minors from 1 Jan 2027 and adds separate child-safety rules, mostly from 1 Jul 2027", "Disclosure and suicide-prevention protocols for companion chatbots; people harmed can sue (private right of action).", "Greater of actual damages or $1,000 per violation", "Primary", "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB243", "2026-01-01", "2027-07-01", 1],
+["California (US)", "North America", "California Consumer Privacy Act (CCPA) regulations on automated decision-making technology (ADMT)", "Targeted", "Partly in force", "Regulations in force 1 Jan 2026; ADMT duties apply 1 Jan 2027", "Notice before use, opt-out or appeal, access, risk assessments for significant decisions (finance, housing, education, employment, health care).", "Up to $2,663 per violation, or $7,988 per intentional violation or one involving consumers known to be under 16 (2025 amounts, adjusted every two years); enforced by the California Privacy Protection Agency and the Attorney General", "Primary", "https://cppa.ca.gov/regulations/ccpa_updates.html", "2026-01-01", "2027-01-01", 1],
+["Colorado (US)", "North America", "SB 26-189, automated decision-making technology (replaces the 2024 Colorado AI Act)", "Targeted", "Enacted, not yet in force", "Signed 14 May 2026; applies 1 Jan 2027, replacing the 2024 Colorado AI Act, whose duties have formally applied since 30 Jun 2026; Attorney General adopted the rules 19 Nov 2026 (final 20 days after publication); enforcement paused by a consent order in X.AI v. Weiser (27 Apr 2026) that also covers laws replacing the 2024 Act", "Developers document; deployers give notice, explain adverse decisions within 30 days, allow correction and human review.", "Treated as a deceptive trade practice under the Colorado Consumer Protection Act; enforced by the Attorney General only; 60-day cure period (time to fix a violation before enforcement) until 1 Jan 2030", "Primary", "https://leg.colorado.gov/bills/sb26-189", "2027-01-01", "", 1],
+["Colorado (US)", "North America", "HB 26-1263, conversational AI service (chatbot) operator requirements", "Targeted", "Enacted, not yet in force", "Signed 29 May 2026; act effective 12 Aug 2026; duties apply 1 Jan 2027; annual reports to the Attorney General from 1 Jul 2027", "Operators of public AI chatbots must estimate users' age, tell users they are talking to AI (at the start of each day's use and every 3 hours, or persistently), follow a suicide and self-harm protocol, and not claim output comes from or equals a licensed health, legal or mental health professional or dietitian. For known minors: no engagement rewards, blocks on sexual content and emotional-dependence statements, and privacy tools.", "Deceptive trade practice under the Colorado Consumer Protection Act, enforced by the Attorney General (C.R.S. 6-1-1706)", "Primary", "https://leg.colorado.gov/bills/hb26-1263", "2027-01-01", "", 1],
+["Texas (US)", "North America", "HB 149, Texas Responsible AI Governance Act (TRAIGA)", "Targeted", "In force", "In force 1 Jan 2026", "Bans on a short list of intentional harmful uses; AI disclosure for government and health care; a regulatory sandbox.", "$10,000–$12,000 per curable violation; $80,000–$200,000 per uncurable violation; $2,000–$40,000 per day for a continuing violation; 60-day cure period", "Primary", "https://statutes.capitol.texas.gov/Docs/BC/htm/BC.552.htm", "2026-01-01", "", 1],
+["New York (US)", "North America", "RAISE Act (amended by S8828)", "Targeted", "Enacted, not yet in force", "Signed 19 Dec 2025; amended 27 Mar 2026; applies 1 Jan 2027", "Large frontier developers: safety protocols, incident reports within 72 hours, a new office at the Department of Financial Services.", "Up to $1M for a first violation, $3M for later violations", "Primary", "https://www.nysenate.gov/legislation/bills/2025/S8828", "2027-01-01", "", 1],
+["New York (US)", "North America", "AI companion models law (General Business Law, Art. 47)", "Targeted", "In force", "In force 5 Nov 2025", "Crisis protocols; notice that the user is not talking to a human, at the start and every 3 hours.", "Enforced by the Attorney General; up to $15,000 per day", "Primary", "https://www.nysenate.gov/legislation/laws/GBS/1702", "2025-11-05", "", 1],
+["New York (US)", "North America", "Unsafe AI companion features for minors (S9051B)", "Targeted", "Enacted, not yet in force", "Signed 28 Oct 2026 (Chapter 368 of 2026); in force 1 Jan 2027", "Operators may not offer AI companions with listed unsafe features, such as claiming to be human, flattery, encouraging secrecy or self-harm, or sexual content, to a user unless they have used an age-assurance method allowed under state rules to determine the user is not a minor. Until those rules are in effect, they must offer more than one age-assurance method. Customer service and internal business tools are excluded.", "Enforced by the Attorney General; up to $25,000 per violation", "Primary", "https://www.nysenate.gov/legislation/bills/2025/S9051", "2027-01-01", "", 1],
+["New York (US)", "North America", "Chatbot toy ban (S9408A, Chapter 416 of 2026)", "Targeted", "Enacted, not yet in force", "Signed 24 Nov 2026; applies 90 days after signing (22 Feb 2027); ban ends after five years", "Bans making, distributing or selling children's toys with an embedded AI companion in New York.", "Enforced by the Attorney General; up to $15,000 per day", "Primary", "https://www.nysenate.gov/legislation/bills/2025/S9408", "2027-02-22", "", 1],
+["New York City (US)", "North America", "Local Law 144, automated employment decision tools", "Targeted", "In force", "In force 1 Jan 2023; enforced from 5 Jul 2023", "Annual independent bias audit of hiring tools, a published summary of results and notice to candidates.", "Up to $500 for a first violation (and any others the same day); $500–$1,500 for each later violation; each day a tool is used without a valid bias audit or published summary is a separate violation, and each missed notice is a separate violation", "Primary", "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page", "2023-01-01", "", 1],
+["Illinois (US)", "North America", "HB 3773, Human Rights Act amendment (Public Act 103-0804)", "Targeted", "In force", "In force 1 Jan 2026", "Employers must not use AI that discriminates or use ZIP codes as a proxy, and must give notice when AI is used in employment decisions.", "Human Rights Act remedies", "Primary", "https://ilga.gov/legislation/PublicActs/View/103-0804", "2026-01-01", "", 1],
+["Illinois (US)", "North America", "SB 315, Artificial Intelligence Safety Measures Act (Public Act 104-0538)", "Targeted", "Enacted, not yet in force", "Signed 6 Jul 2026; applies 1 Jan 2027; frameworks and audits from 1 Jan 2028", "Large frontier developers (models trained with over 10^26 operations; revenue over $500M): disclosure statement and fee to the state emergency management agency, critical safety incident reports and whistleblower protections from 1 Jan 2027; published frontier AI frameworks and annual independent audits from 1 Jan 2028.", "Civil penalty up to $1M for a first violation and up to $3M for each later violation, in suits brought only by the Attorney General (s. 25); the state emergency management agency may also levy $1,000 a day for operating without a filed disclosure statement or for false information (s. 18(e))", "Primary", "https://www.ilga.gov/legislation/PublicActs/View/104-0538", "2027-01-01", "", 1],
+["Connecticut (US)", "North America", "SB 5, An Act Concerning Online Safety (Public Act 26-15)", "Targeted", "Partly in force", "Signed 27 May 2026; company duties phased in from 1 Oct 2026 to 1 Jan 2028 (companion chatbots 1 Jan 2027; employment-decision duties for tools deployed from 1 Oct 2027; platform rules for minors 1 Jan 2028); state sandbox plan from 1 Jul 2027", "Companion chatbots, automated employment decisions, provenance data on AI-generated images, audio and video (systems with over 1 million monthly users), whistleblower protection at frontier AI developers, AI subscription disclosures, AI-related layoff disclosure in WARN notices, and a plan for a regulatory sandbox.", "Mostly unfair trade practices enforced only by the Attorney General (no private lawsuits), with a 60-day cure notice for employment-tool violations through 2027; frontier developers: civil penalty up to $1,000 per violation (Sec. 2(e)); AI use is no defense to an employment discrimination complaint (Sec. 13)", "Primary", "https://www.cga.ct.gov/2026/act/pa/pdf/2026PA-00015-R00SB-00005-PA.PDF", "2026-10-01", "2028-01-01", 1],
+["Utah (US)", "North America", "SB 149, AI Policy Act (amended 2025 and 2026)", "Targeted", "In force", "In force 1 May 2024; Office of AI Policy and learning lab (Utah Code ch. 13-72) to be repealed 1 Jul 2027; a committee bill for the 2027 session would move the repeal to 1 Jul 2037", "Generative AI disclosure (Utah Code ch. 13-77, not scheduled for repeal): when a consumer clearly asks, and up front in licensed occupations when the interaction is high-risk; Office of AI Policy; learning lab.", "Division of Consumer Protection: administrative fine up to $2,500 per violation; court fine up to $2,500 per violation; up to $5,000 per violation of an order (Utah Code 13-77-105)", "Primary", "https://le.utah.gov/Session/2025/bills/enrolled/SB0226.pdf", "2024-05-01", "", 1],
+["Tennessee (US)", "North America", "ELVIS Act (HB 2091, Public Chapter 588)", "Targeted", "In force", "Signed 21 Mar 2024; in force 1 Jul 2024", "Using a person's voice or likeness without consent, including through AI tools made for that purpose.", "Civil lawsuits", "Primary", "https://publications.tnsosfiles.com/acts/113/pub/pc0588.pdf", "2024-07-01", "", 1],
+["Canada", "North America", "No federal AI law (the proposed Artificial Intelligence and Data Act, AIDA, lapsed Jan 2025)", "None", "No AI law", "Bill C-34, Safe Social Media Act (social media and AI chatbot services), passed second reading 29 Oct 2026; in committee", "Privacy law, Quebec rules and a voluntary code apply. No general AI bill has been introduced.", "—", "Primary", "https://www.parl.ca/legisinfo/en/bill/45-1/c-34", "", "", 0],
+["Ontario (Canada)", "North America", "Employment Standards Act, 2000, section 8.4 (Working for Workers Four Act, 2024) and Ontario Regulation 476/24", "Targeted", "In force", "Act received Royal Assent 21 Mar 2024; job-posting rules in force 1 Jan 2026", "Employers with 25 or more employees must say in a public job posting if AI is used to screen, assess or select applicants, including postings made on the employer's behalf. Excludes general recruitment campaigns, internal postings and work outside Ontario.", "Compliance orders; on conviction, fines up to C$100,000 for an individual (or 12 months' imprisonment) or a corporation's first offence, rising to C$250,000 and C$500,000 for corporations with prior convictions (s. 132)", "Primary", "https://www.ontario.ca/laws/regulation/240476", "2026-01-01", "", 1],
+["Quebec (Canada)", "North America", "Private-sector privacy act (CQLR c. P-39.1), section 12.1, added by Law 25", "Targeted", "In force", "Section 12.1 in force 22 Sep 2023", "A business that makes a decision based only on automated processing of personal information must tell the person. On request: the data used, the reasons and main factors, and correction. The person must be given the chance to submit observations to a staff member who can review the decision.", "Administrative penalty up to C$10M or 2% of worldwide turnover, whichever is greater, for a business (C$50,000 for an individual) (s. 90.12). The Act's penal fines (up to C$25M or 4%, s. 91) do not list s. 12.1", "Primary", "https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1", "2023-09-22", "", 1],
+["New Jersey (US)", "North America", "P.L.2025, c.40, deceptive audio or visual media (deepfakes)", "Targeted", "In force", "Approved and in force 2 Apr 2025", "Makes it a crime to create, disclose or use deceptive audio or visual media to commit or further a crime; civil action for victims. Exemptions for satire, news, research and protected platforms.", "Third- or fourth-degree crime; fine up to $30,000; civil damages at least $1,000 per violation plus punitive damages", "Primary", "https://pub.njleg.gov/Bills/2024/PL25/40_.HTM", "2025-04-02", "", 1],
+["New Jersey (US)", "North America", "Division on Civil Rights guidance on algorithmic discrimination (guidance, not law)", "None", "In force", "Issued 9 Jan 2025", "Explains how the Law Against Discrimination applies to automated decision tools, including AI, in employment, housing, public accommodation, credit and contracting. A business can be liable for a tool it did not build. Creates no new requirements.", "Law Against Discrimination remedies (no new penalties)", "Primary", "https://nj.gov/oag/newsreleases25/2025-0108_DCR-Guidance-on-Algorithmic-Discrimination.pdf", "2025-01-09", "", 0],
+["Brazil", "Latin America", "AI bill PL 2338/2023", "Comprehensive", "Draft", "Passed by the Senate Dec 2024; in the Chamber of Deputies since Mar 2025, awaiting the rapporteur's report in a special committee", "Risk tiers (excessive and high risk), banned practices, rights of affected people, payment to copyright holders whose content is used to train AI. No duties apply until enacted.", "—", "Primary", "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262", "", "", 0],
+["Peru", "Latin America", "Law No. 31814 and Regulation (Supreme Decree 115-2025-PCM)", "Comprehensive", "Partly in force", "Regulation published 9 Sep 2025; in force Jan 2026, 90 business days after publication; private-sector transparency and Title VI duties phase in by sector from 10 Sep 2026 (health, education, justice, security, economy and finance) to 10 Sep 2029 (small firms 10 Sep 2027, micro firms 10 Sep 2028); Law 32314 published 29 Apr 2025", "Risk tiers (prohibited, high-risk, acceptable), banned uses, human oversight for high-risk uses in health, education, justice, finance and access to basic services, phased by sector. Law 32314 makes AI use an aggravating factor in crimes.", "No penalties of its own; breaches are referred to the competent authorities (personal data, intellectual property and others) (Reg. arts. 26.2, 34.2)", "Primary", "https://cdn.www.gob.pe/uploads/document/file/8619777/7133522-decreto-supremo-n-115-2025-pcm.PDF", "2026-01-22", "2029-09-10", 1],
+["Mexico", "Latin America", "No dedicated AI law; Senate proposals for a General Law on AI and a constitutional amendment (Art. 73)", "Bill or plan", "No AI law", "Initiatives dated 8 Sep 2026; referred to committee 13 Oct 2026; the constitutional amendment would require the general law to be issued within 180 days after the amendment takes effect", "Proposed law: principles for responsible AI (person-centered use, non-discrimination, children's interests, digital inclusion) and federal coordination.", "—", "Primary", "http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/10/asun_5161163_20261013_1788971730.pdf", "", "", 0],
+["Mexico", "Latin America", "Decree amending the Federal Labor Law and the Federal Copyright Law (performers' rights, including AI use of voice and image)", "Targeted", "In force", "Published in the Official Gazette (DOF) 14 May 2026; in force 15 May 2026", "Performers' employment contracts must set terms and pay for any use of their image or voice through AI (Labor Law Art. 305 Bis). A performer's image and voice, including AI-generated results, may be used only with express consent (Copyright Law Art. 87); AI cloning or impersonation of a performer's voice or image needs a prior written agreement (Art. 121). Parody and satire are exempt.", "Not stated in the decree checked", "Primary", "https://dof.gob.mx/nota_detalle.php?codigo=5787418&fecha=14/05/2026", "2026-05-15", "", 1],
+["Chile", "Latin America", "Bill regulating AI systems (Boletín 16821-19, merged with 15869-19)", "Bill or plan", "Draft", "Introduced 7 May 2024 (merged with 15869-19); Chamber sent it to the Senate 13 Oct 2025; first committee report 10 Nov 2026", "Risk-based regulation of AI systems: transparency, human oversight, duties for providers and users.", "—", "Primary", "https://www.camara.cl/legislacion/proyectosdeley/tramitacion.aspx?prmBOLETIN=16821-19&prmID=17429", "", "", 0],
+["Colombia", "Latin America", "No dedicated AI law; National AI Policy (CONPES 4144); AI bill PL 025 de 2026 Cámara", "Bill or plan", "No AI law", "Policy approved 14 Feb 2025; bill filed 21 Jul 2026; report for first debate Sep 2026", "A national policy with six axes, including ethics and governance. It is a policy document, not law; its actions are assigned to government bodies. The bill proposes a risk-based framework for AI.", "—", "Primary", "https://colaboracion.dnp.gov.co/CDT/Conpes/Econ%C3%B3micos/4144.pdf", "", "", 0],
+["Kazakhstan", "Asia", "Law No. 230-VIII on Artificial Intelligence", "Comprehensive", "In force", "Signed 17 Nov 2025; in force 18 Jan 2026; amended by Law 326-VIII from 25 Aug 2026", "Risk-based classification (minimal, medium, high risk), banned practices, transparency, machine-readable labeling of synthetic content, duties for owners and possessors of AI systems.", "Administrative fines (Code of Administrative Offences Art. 641-1) for failing to flag misleading synthetic output or to manage high-risk AI risks: 15 monthly calculation indices (MCI) for individuals, 20 for small, 30 for medium and 100 for large businesses; 30/50/70/200 MCI for a repeat within a year, with suspension or ban of the AI system", "Primary", "https://adilet.zan.kz/rus/docs/Z2500000230", "2026-01-18", "", 1],
+["China", "Asia", "Interim Measures for Generative AI Services (Cyberspace Administration of China Order No. 15)", "Targeted", "In force", "In force 15 Aug 2023", "Public-facing generative AI: content rules, lawful training-data sources, labeling, and, for services that can shape public opinion or mobilise people, security assessment and algorithm filing.", "Under the Cybersecurity, Data Security, Personal Information Protection and Science and Technology Progress laws; otherwise warnings, public criticism, orders to correct, and suspension of the service (Art. 21)", "Primary", "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm", "2023-08-15", "", 1],
+["China", "Asia", "Labeling Measures for AI-Generated Content and national standard GB 45438-2025", "Targeted", "In force", "In force 1 Sep 2025", "Visible and hidden labels on AI content; duties for providers, platforms, app stores and users.", "Under existing laws and rules", "Primary", "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm", "2025-09-01", "", 1],
+["China", "Asia", "Cybersecurity Law amendment", "Amendment", "In force", "Adopted 28 Oct 2025; in force 1 Jan 2026", "New Art. 20: state support for AI, plus AI risk monitoring and safety oversight. Separately, higher fines for general cyber security breaches.", "Up to RMB 10M for especially serious breaches (not AI-specific)", "Primary", "https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm", "2026-01-01", "", 0],
+["China", "Asia", "Interim Measures for Anthropomorphic AI Interactive Services (Order No. 21)", "Targeted", "In force", "Published 10 Apr 2026; in force 15 Jul 2026", "Public-facing AI that simulates human personality, thinking and communication style for ongoing emotional interaction. Excludes customer service, Q&A, work assistants, education and research tools that involve no ongoing emotional interaction. No virtual family or partner services for minors; a reminder after every 2 hours of continuous use.", "RMB 10,000–100,000 where a provider refuses to correct or the case is serious; RMB 100,000–200,000 where life or health is harmed. These apply only where no other law sets a penalty (Art. 30)", "Primary", "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm", "2026-07-15", "", 1],
+["South Korea", "Asia", "AI Basic Act (Act No. 20676, amended by Act No. 21311)", "Comprehensive", "In force", "In force 22 Jan 2026; ministry grace period of at least one year for fact-finding investigations and fines", "High-impact AI duties: risk management, explanation, user protection, human oversight and documentation; generative AI notice and labeling; applies to acts abroad that affect the Korean market or users; foreign providers above set thresholds must appoint a local representative.", "Administrative fines up to KRW 30M", "Primary", "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=268543&efYd=20260122", "2026-01-22", "", 1],
+["Japan", "Asia", "AI Promotion Act (Act No. 53 of 2025)", "Framework / promotion", "In force", "Promulgated 4 Jun 2025; fully in force 1 Sep 2025", "Strategy headquarters and basic plan; duty to cooperate. No bans and no penalties.", "None", "Primary", "https://laws.e-gov.go.jp/law/507AC0000000053", "2025-06-04", "", 0],
+["Taiwan", "Asia", "Artificial Intelligence Basic Act", "Framework / promotion", "In force", "Promulgated and in force 14 Jan 2026; sector laws to be aligned within 2 years", "Guiding principles; sector regulators to set risk-based rules using a Ministry of Digital Affairs risk framework; products a regulator designates high-risk must carry notices or warnings; no penalties. Government must assess risk when it uses AI.", "None", "Primary", "https://law.nstc.gov.tw/EngLawContent.aspx?id=10099&lan=E", "2026-01-14", "", 0],
+["Vietnam", "Asia", "Law No. 134/2025/QH15 on Artificial Intelligence", "Comprehensive", "In force", "In force 1 Mar 2026; transition for existing systems: 12 months (18 months in health, education and finance)", "Three risk tiers (low, medium, high); duties for providers and deployers; also applies to foreign organizations.", "No fine amounts in the law: violations bring administrative or criminal penalties under separate rules, plus compensation. A deployer of high-risk AI must compensate harm even when it complied, unless the victim was wholly at fault or force majeure or necessity applies (Art. 29)", "Primary", "https://congbao.chinhphu.vn/van-ban/luat-so-134-2025-qh15-468694.htm", "2026-03-01", "", 1],
+["India", "Asia", "No dedicated AI law; AI Governance Guidelines", "None", "No AI law", "Guidelines released 5 Nov 2025", "The voluntary guidelines say a standalone law is not needed now. The IT Act, the Digital Personal Data Protection (DPDP) Act and sector rules apply, including the 2026 IT Rules amendment on synthetic content (listed separately).", "—", "Primary", "http://www.psa.gov.in/CMS/web/sites/default/files/publication/India%20Al%20Governance%20Guidelines%205%C2%A0Nov%C2%A02025.pdf", "", "", 0],
+["India", "Asia", "Information Technology (IT) Rules amendment on synthetic content (G.S.R. 120(E))", "Targeted", "In force", "Notified 10 Feb 2026; in force 20 Feb 2026", "Platforms that let users create or share realistic AI-generated audio, images and video must label it and, where technically feasible, embed metadata; large social media platforms must also ask users to declare such content, verify the declaration and label it.", "No fine set in the Rules; a platform that fails to observe them loses its safe harbor under section 79(1) of the IT Act (Rule 7)", "Primary", "https://egazette.gov.in/WriteReadData/2026/269993.pdf", "2026-02-20", "", 1],
+["Singapore", "Asia", "No dedicated AI law; Model AI Governance Frameworks (voluntary)", "None", "No AI law", "Agentic AI framework 22 Jan 2026; updated 20 May 2026; Monetary Authority of Singapore (MAS) AI risk management guidelines issued 7 Oct 2026, effective 7 Oct 2027", "Voluntary frameworks. In finance, MAS guidelines set supervisory expectations for AI risk management at all financial institutions from 7 Oct 2027 (fully by 7 Oct 2028); MAS's FEAT principles continue to apply.", "—", "Primary", "https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/", "", "", 0],
+["Malaysia", "Asia", "Proposed Artificial Intelligence Governance Bill", "Bill or plan", "Draft", "Public consultation 10 Jul–1 Aug 2026", "Planned first general AI governance law: risk-based, with duties by role across the AI lifecycle. Until then, existing law applies (Personal Data Protection Act 2010, Cyber Security Act 2024, Online Safety Act 2025).", "—", "Primary", "https://upc.mpc.gov.my/view-consultation/264", "", "", 0],
+["Indonesia", "Asia", "Draft Presidential Regulations on the National AI Roadmap 2026–2029 and on AI Ethics", "Bill or plan", "Draft", "Both drafts finished at a final inter-ministerial meeting on 5 May 2026, to go to the President for signature", "The roadmap sets national AI policy to 2029; the ethics regulation sets ethical norms for AI use.", "—", "Primary", "https://jdih.komdigi.go.id/berita/view/116", "", "", 0],
+["Thailand", "Asia", "Draft Act on Artificial Intelligence (Electronic Transactions Development Agency, ETDA)", "Bill or plan", "Draft", "Public hearing on principles 9 May–23 Jun 2025; public hearing on the full draft Jul–Aug 2026, closed and results being summarized", "Risk-based. Jul 2026 draft: bans some uses, such as large-scale unfair discrimination and subliminal manipulation, with power to add more; a national AI committee designates high-risk AI on sector regulators' proposals, and deployers of high-risk AI must manage risk; foreign AI providers without a Thai establishment appoint a local coordinator (a legal representative for some high-risk services); detection and labeling duties for AI-generated content; powers to suspend services in serious incidents; civil liability and administrative fines; sandboxes.", "—", "Primary", "https://www.law.go.th/listeningDetail?survey_id=NzU4MERHQV9MQVdfRlJPTlRFTkQ=", "", "", 0],
+["Philippines", "Asia", "Executive Order No. 131 (AI Governance Framework; National AI Council)", "Framework / promotion", "In force", "Signed 12 Nov 2026; published in the Official Gazette 14 Nov 2026; effective on publication", "Adopts a national AI governance framework, including a risk-based policy toolkit, and creates a National Artificial Intelligence Council. Directs national government agencies.", "—", "Primary", "https://www.officialgazette.gov.ph/downloads/2026/11nov/20261112-EO-131-FRM-1.pdf", "2026-11-14", "", 0],
+["Philippines", "Asia", "Senate Bill No. 25, Artificial Intelligence Regulation Act (20th Congress)", "Bill or plan", "Draft", "Filed Jul 2025; in committee since 29 Jul 2025; House bills under consolidation", "Would regulate the development and use of AI systems and promote responsible AI innovation.", "—", "Primary", "https://senate.gov.ph/legislative-documents/bills/594456", "", "", 0],
+["Australia", "Oceania", "No dedicated AI law; National AI Plan", "Bill or plan", "No AI law", "Plan released 2 Dec 2025; mandatory safety and security protections and a proposed AI safety regulator announced 10 Nov 2026", "Announced duties for frontier AI companies: security controls, managing serious risks, independent evaluation, rapid incident notice, published safety frameworks. Not yet legislated.", "“Significant penalties” announced; amount not set", "Primary", "https://www.pm.gov.au/media/new-australian-ai-safety-and-security-protections", "", "", 0],
+["Australia", "Oceania", "Online Safety Amendment (Digital Duty of Care) Bill 2026, passed by Parliament", "Targeted", "Draft", "Passed both Houses 25 Nov 2026; awaiting Royal Assent; eSafety's new powers start the day after assent and the duty of care 12 months after assent", "A duty of care for online services, including games, apps, social media platforms and AI chatbots: protect users from seriously harmful material, conduct and features, with extra protections for under-18s. People harmed can sue. Expands the eSafety Commissioner's powers, including over apps that make fake nude images.", "Up to 5% of global turnover or A$109.2M, whichever is greater", "Primary", "https://www.aph.gov.au/Parliamentary_Business/Bills_Legislation/Bills_Search_Results/Result?bId=r7553", "", "", 0],
+["New Zealand", "Oceania", "No dedicated AI law; Strategy for Artificial Intelligence and Responsible AI Guidance for Businesses", "Framework / promotion", "No AI law", "Cabinet agreed the approach Jul 2024; strategy and voluntary business guidance released 8 Jul 2025", "Light-touch, principles-based approach built on the OECD AI Principles. Relies on existing law (privacy, consumer protection, human rights), updated where needed. The strategy proposes no new AI-specific law.", "—", "Primary", "https://www.mbie.govt.nz/business-and-employment/economic-growth/digital-policy/new-zealands-ai-strategy-investing-with-confidence", "", "", 0],
+["Saudi Arabia", "Middle East", "No dedicated AI law; principles from the Saudi Data and AI Authority (SDAIA)", "None", "No AI law", "—", "Central AI authority (SDAIA). Its AI Ethics Principles (May 2025 edition) apply to all AI actors in the Kingdom, sort AI by risk, bar unacceptable-risk systems and call for conformity assessments for high-risk ones; registration and compliance reports are optional and no penalties are stated.", "—", "Primary", "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf", "", "", 0],
+["United Arab Emirates", "Middle East", "No dedicated AI law; UAE AI Charter", "None", "No AI law", "Charter issued 10 Jun 2024; Artificial Intelligence and Data Authority approved 14 Jun 2026", "A non-binding policy charter; no federal AI law. In the DIFC financial free zone, Regulation 10 of the Data Protection Regulations (in force 1 Sep 2023) sets binding rules for AI systems that process personal data.", "—", "Primary", "https://uaelegislation.gov.ae/en/policy/details/the-uae-charter-for-the-development-and-use-of-artificial-intelligence", "", "", 0],
+["Nigeria", "Africa", "No dedicated AI law; National Digital Economy and E-Governance Bill", "Bill or plan", "No AI law", "Bill pending before the National Assembly", "The bill covers AI systems, enforcement orders and sandboxes.", "Bill (2025 text) would allow fines up to the higher of ₦10M or 2% of annual gross revenue from Nigeria (s. 68)", "Primary", "https://nass.gov.ng/documents/billdownload/11219.pdf", "", "", 0]
+];
+const LAND="000000000000007c000003785000005fc20000001dfc000000000e3f0001e08003847e0010ff00081df1f80427fff00fbb663f00e0bfffff9ffff99e003e7ffffffeffffe538e06dfffffffe0ffffa6382077ffffffffe1ffffc286001effffffffff07dfff8602000f7ffffffff98010fff874000039ffffffff8200203fff0f0000417ffffffff81801003fffbf8000623ffffffffe06000003fffdfc00039fffffffffff84000001fffffe000037fffffffffff000000007ffffe200003ffffffffffffe000000003ffffe700003fffffffffffff0000000007fffff000000fff5e7fffffffc000000000fffffe0000007af83bffffffff10000000007ffffe000000f84e073fffffffc40000000007ffffe0000003c0f3fefffffffb040000000003ffffe0000000f004ff9ffffffe3000000000000fffff000000038283ffbfffffff31800000000007ffff800000007f810fffffffffc2f000000000001ffff800000003fe003fffffffff820000000000001ffff000000003ffce1ffffffffff0800000000000017ff1000000003ffffffdffffffffc000000000000002fe0200000000fffffefcffffffffc0000000000000003f00800000003fffffdfc3fffffff80000000000000000f80000000003ffffff7f60ffffffd00000000000000001e03800000007ffffff3ff07ff7ff100000000000000000784180000001ffffffeffc07f9fe0000000000000000000788060000001ffffffe7fc03f07e00000000000000000000fe0000000007ffffffcfe00f80fc040000000000000000000f800000000fffffffef8007003f0200000000000000000001c000000003ffffffff0001c00fc04000000000000000000010200000007fffffff8400180038080000000000000000000086f8000001ffffffffc000c0088100000000000000000000017fe0000007ffffffff0000802001c000000000000000000000ffe000000ffffffffc00000020110000000000000000000001fff800000407fffff000000360600000000000000000000003fff800000003ffffe0000001e1c00000000000000000000007fff800000003ffff80000000c3e8000000000000000000000ffffe00000003ffff0000000063d02000000000000000000007ffffc0000003fffe0000000073d8160000000000000000000ffffff0000001fffc0000000060081f8800000000000000001ffffff0000003fff80000000020000fa400000000000000003fffffe0000007fff00000000018003a0000000000000000007fffff0000001fff8000000000050008000000000000000003fffff0000001fffc000000000000840000000000000000003ffffc0000003fff840000000000710000000000000000000fffff0000001fffc30000000001f8c0000000000000000003ffff0000001fff8e0000000007fdc0000000000000000003fffc0000007ff830000000003ffe0000000000000000003fff80000007ff87000000000ffff000000000000000000fffe0000000ffe1800000001ffffc00000000000000000fff00000001ffc3000000007ffff800000000000000003ff80000000ff80000000003ffffc00000000000000007ff00000001fe0000000000ffffe0000000000000000ffe00000001fc0000000001ffff80000000000000007fe00000000fc0000000003ffff0000000000000001ff00000000780000000003c1fe0000000000000007f0000000000000000000000fe000000000000000fe0000000000000000000003e000000000000003f00000000000000000000004002000000000007c000000000000000000000000200000000000f000000000000000000000200800000000001c000000000000000000000018000000000060000000000000000000000200000000003c00000000000000000000000000000000e0000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000040000000010000000000400000307ffe000000180000fe7fff000000c003ffdffff00000c07ffffffe01e7c07ffffff03ff03fffffe0ff87fffff07f2ffffc3fbfffe3ffffbffffffc";
+const ST=["In force","Partly in force","Enacted, not yet in force","Draft","No AI law"],
+KEY={"In force":"inforce","Partly in force":"partly","Enacted, not yet in force":"enacted","Draft":"draft","No AI law":"none"},
+HEX={inforce:"#ee0c5d",partly:"#b70d4e",enacted:"#741984",draft:"#fcb117",none:"#b3adb1"},
+INFO={inforce:["#f76694","linear-gradient(160deg,#e40c5b,#b70d4e)","#fff","In force","The rules apply today. This count also includes promotion laws and guidance."],
+partly:["#f76694","#f76694","#231f20","Partly","Some parts apply today. Other parts start later."],
+enacted:["#f2f2f2","#f2f2f2","#231f20","Enacted","Signed into law. The duties start on a later date."],
+draft:["#c06fd0","linear-gradient(160deg,#8f2aa1,#741984)","#fff","Draft","A bill or a plan. No duties apply yet."],
+none:["#cfc7cc","#41273c","#fff","No AI law","No dedicated AI law. Other laws can still apply, and a bill or plan may be pending."]},
+TYPE={"Comprehensive":"Broad AI law","Targeted":"Law on one topic","Framework / promotion":"Framework with few or no duties","Amendment":"Change to an existing law","Bill or plan":"Bill or plan, not law","None":"No dedicated AI law"},
+SRC={"Primary":"Checked against the official text."},
+MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const STOPS=[["2026-12-02", "+01:00", "2 Dec 2026", "Brussels time", [["European Union", "Two new bans apply: intimate deepfakes made without consent, and child sexual abuse material"], ["European Union", "AI-content marking duty applies to generative systems already on the market"]]], ["2027-01-01", "-05:00", "1 Jan 2027", "US Eastern time", [["Colorado", "SB 26-189 applies (enforcement paused by a court order)"], ["California", "Automated decision-making duties apply; provenance duties for large platforms"], ["New York", "RAISE Act applies"], ["Illinois", "SB 315 applies"], ["Connecticut", "Chatbot rules apply"], ["New York", "Unsafe AI companion features banned for minors"], ["Colorado", "Chatbot operator rules (HB 26-1263) apply"]]], ["2027-02-22", "-05:00", "22 Feb 2027", "US Eastern time", [["New York", "Ban on AI chatbot toys applies"]]], ["2027-07-01", "-04:00", "1 Jul 2027", "US Eastern time", [["Utah", "Office of AI Policy and learning lab repeal takes effect (a proposed 2027 bill would delay it)"], ["California", "Companion chatbot child-safety rules and annual reports start"]]], ["2027-09-10", "-05:00", "10 Sep 2027", "Lima time", [["Peru", "AI duties extend to transport, commerce and labor"]]], ["2027-10-01", "-04:00", "1 Oct 2027", "US Eastern time", [["Connecticut", "Duties for automated employment-decision tools deployed from this date apply"]]], ["2027-12-02", "+01:00", "2 Dec 2027", "Brussels time", [["European Union", "High-risk rules apply to uses (Annex III)"]]], ["2028-01-01", "-05:00", "1 Jan 2028", "US Eastern time", [["Illinois", "Frameworks and audits start"], ["California", "Capture-device duties apply"], ["Connecticut", "Last phase starts"]]], ["2028-08-02", "+02:00", "2 Aug 2028", "Brussels time", [["European Union", "High-risk rules apply to products (Annex I)"]]], ["2028-09-10", "-05:00", "10 Sep 2028", "Lima time", [["Peru", "AI duties extend to production, agriculture, energy and mining"]]]];
+const LL={"European Union":[50.8,4.4],"Italy":[41.9,12.5],"Germany":[52.5,13.4],"United Kingdom":[51.5,-0.1],"Switzerland":[46.9,7.4],"United States (federal)":[38.9,-77],"California (US)":[37,-120],"Colorado (US)":[39.7,-105],"Texas (US)":[30.3,-97.7],"New York (US)":[42.7,-73.8],"New York City (US)":[40.7,-74],"Illinois (US)":[39.8,-89.6],"Connecticut (US)":[41.8,-72.7],"Utah (US)":[40.8,-111.9],"Tennessee (US)":[36.2,-86.8],"New Jersey (US)":[40.2,-74.8],"Canada":[45.4,-75.7],"Ontario (Canada)":[43.7,-79.4],"Quebec (Canada)":[46.8,-71.2],"Brazil":[-15.8,-47.9],"Peru":[-12,-77],"Argentina":[-34.6,-58.4],"Mexico":[19.4,-99.1],"Chile":[-33.4,-70.7],"Colombia":[4.7,-74.1],"China":[39.9,116.4],"South Korea":[37.6,127],"Japan":[35.7,139.7],"Taiwan":[25,121.5],"Vietnam":[21,105.8],"India":[28.6,77.2],"Singapore":[1.35,103.8],"Kazakhstan":[51.2,71.4],"Malaysia":[3.1,101.7],"Indonesia":[-6.2,106.8],"Thailand":[13.75,100.5],"Philippines":[14.6,121],"Australia":[-35.3,149.1],"New Zealand":[-41.3,174.8],"Saudi Arabia":[24.7,46.7],"United Arab Emirates":[24.5,54.4],"Nigeria":[9.1,7.5]};
+
+const $=id=>document.getElementById(id),
+esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
+still=matchMedia("(prefers-reduced-motion:reduce)").matches,
+jur=[...new Set(R.map(r=>r[0]))],
+topK=j=>KEY[ST.find(s=>R.some(r=>r[0]==j&&r[4]==s))],
+shortName=j=>j.replace(/ \((US|Canada|federal)\)$/,""),
+fullName=n=>jur.find(j=>shortName(j)==n),
+kind=j=>j=="New York City (US)"?"US city":/\(US\)$/.test(j)?"US state":/\(Canada\)$/.test(j)?"Canadian province":/\(federal\)$/.test(j)?"Federal level":"",
+typeLabel=x=>x[3]=="None"&&x[4]!="No AI law"?"Guidance, not law":TYPE[x[3]]||x[3],
+entries=n=>n==1?"1 entry":n+" entries",
+MON="(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)",DATE=new RegExp("(\\d{1,2}(?:–\\d{1,2})? "+MON+"(?: \\d{4})?|"+MON+" \\d{4}|spring \\d{4})","g");
+
+const NOW=new Date(),MONTHS=68,
+NOWI=Math.max(0,Math.min(MONTHS-1,(NOW.getFullYear()-2023)*12+NOW.getMonth())),
+pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)},
+tAt=i=>i==NOWI?NOW:new Date(2023,i+1,0,23,59,59),
+started=(x,t)=>!!x[10]&&pd(x[10])<=t,
+inForce=(x,t)=>{const s=x[4]=="Partly in force"?x[11]:x[10];return !!s&&pd(s)<=t},
+binding=(x,t)=>!!x[12]&&started(x,t),
+kindAt=(j,i)=>{const t=tAt(i),rs=R.filter(r=>r[0]==j);if(rs.some(x=>inForce(x,t)))return"inforce";if(rs.some(x=>started(x,t)))return"partly";if(i<NOWI)return"none";const k=topK(j);return k=="inforce"||k=="partly"?"none":k},
+when=s=>new Date(s[0]+"T00:00:00"+s[1]);
+
+let fS="",fR="",fM=false,tm=NOWI,G=null;
+const mine=new Set();
+try{JSON.parse(localStorage.getItem("alr-places")||"[]").forEach(j=>jur.includes(j)&&mine.add(j))}catch(e){}
+const parents=j=>{const p=[];if(j=="New York City (US)")p.push("New York (US)");if(/\(US\)$/.test(j))p.push("United States (federal)");if(/\(Canada\)$/.test(j))p.push("Canada");if(j=="Italy"||j=="Germany")p.push("European Union");return p},
+scope=()=>{const s=new Set(mine);mine.forEach(j=>parents(j).forEach(p=>s.add(p)));return s};
+
+function dateItems(s){const out=[];let d=0,cur="";
+  for(let i=0;i<s.length;i++){const c=s[i];if(c=="(")d++;if(c==")")d--;
+    if(!d&&(c==";"||(c=="."&&s[i+1]==" "&&/[0-9)]/.test(s[i-1]||"")&&/[A-Z]/.test(s[i+2]||"")))){out.push(cur);cur="";continue}
+    cur+=c}
+  out.push(cur);
+  return out.map(t=>t.trim().replace(/\.$/,"")).filter(Boolean).map(t=>/^[a-z]\. /.test(t)?t:t[0].toUpperCase()+t.slice(1));}
+function countUp(el,v,ms){el.textContent=v;if(still)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e);if(k<1)requestAnimationFrame(f)})(t0)}
+
+countUp($("n1"),R.length,1100);countUp($("n2"),jur.length,1100);
+
+
+let nextStop=null;
+function rail(){const now=new Date(),ni=STOPS.findIndex(s=>when(s)>now);nextStop=ni<0?null:STOPS[ni];
+  $("rail").innerHTML=STOPS.map((s,i)=>{const ms=when(s)-now,d=Math.floor(ms/864e5),past=ms<=0;
+    return `<div class="stop${i==ni?" nx":""}${past?" past":""}"><small>${past?"Passed":(i==ni?"Next · ":"")+(d<1?"in less than a day":"in "+d+(d==1?" day":" days"))}</small><time datetime="${s[0]}">${s[2]}</time><ul>${s[4].map(l=>`<li><b>${l[0]}</b>${l[1]}</li>`).join("")}</ul></div>`}).join("");
+  $("cd").hidden=!nextStop;
+  if(nextStop){$("cdt").textContent="Until "+nextStop[2]+" · "+nextStop[3];$("cdw").textContent=nextStop[4].map(l=>l[0]+": "+(/^[A-Z][A-Z]/.test(l[1])?l[1]:l[1].charAt(0).toLowerCase()+l[1].slice(1))).join("; ")+"."}}
+function tick(){if(!nextStop)return;let ms=when(nextStop)-Date.now();if(ms<=0){rail();if(!nextStop)return;ms=when(nextStop)-Date.now()}
+  const mn=Math.floor(Date.now()/6e4);if(mn!==lastD){lastD=mn;rail()}
+  const v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60];
+  ["cdd","cdh","cdm","cds"].forEach((id,i)=>{const el=$(id),t=String(v[i]).padStart(2,"0");if(el.textContent!=t){el.textContent=t;
+    if(!still&&el.animate)el.animate([{opacity:.4},{opacity:1}],{duration:180,easing:"cubic-bezier(.2,0,.2,1)"})}})}
+let lastD=-1;rail();tick();setInterval(tick,1000);
+
+$("meter").innerHTML=ST.map(s=>`<i style="--c:${HEX[KEY[s]]};flex-grow:${R.filter(r=>r[4]==s).length}"></i>`).join("");
+$("cards").innerHTML=ST.map(s=>{const k=KEY[s],I=INFO[k],n=R.filter(r=>r[4]==s).length;return `<button type="button" class="card" data-s="${esc(s)}" aria-pressed="false" style="--c:${HEX[k]};--n:${I[0]};--f:${I[1]};--t:${I[2]}"><b data-n="${n}">${n}</b><strong>${esc(s)}</strong><span>${I[4]}</span></button>`}).join("");
+$("stats").innerHTML=ST.map(s=>{const k=KEY[s];return `<button type="button" data-s="${esc(s)}" aria-pressed="false" style="--c:${HEX[k]}"><i class="${k=="none"?"h":""}"></i>${INFO[k][3]}</button>`}).join("");
+$("regions").innerHTML=["Europe","North America","Latin America","Asia","Oceania","Middle East","Africa"].filter(r=>R.some(x=>x[1]==r)).map(r=>`<button type="button" data-r="${r}" aria-pressed="false">${r}</button>`).join("");
+const toList=()=>$("reg").scrollIntoView({behavior:still?"auto":"smooth"});
+$("cards").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fS=fS==b.dataset.s?"":b.dataset.s;draw();if(fS)toList()});
+$("stats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fS=fS==b.dataset.s?"":b.dataset.s;draw()});
+$("regions").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fR=fR==b.dataset.r?"":b.dataset.r;draw()});
+$("mchip").addEventListener("click",()=>{fM=!fM;draw()});
+$("q").addEventListener("input",draw);
+function clearAll(){fS="";fR="";fM=false;$("q").value="";draw()}
+$("clr").addEventListener("click",clearAll);
+$("b").addEventListener("click",e=>{if(e.target.closest(".clr"))clearAll();const a=e.target.closest("[data-add]");if(a)toggleMine(a.dataset.add)});
+if("IntersectionObserver" in window&&!still){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();document.querySelectorAll("#cards b").forEach(b=>countUp(b,+b.dataset.n,900))}},{threshold:.4});io.observe($("cards"))}
+
+function row(x,cont,open){const k=KEY[x[4]],kd=kind(x[0]),on=mine.has(x[0]);
+  return `<details class="${cont?"cont":""}" data-k="${esc(x[0]+"|"+x[2])}" data-st="${esc(x[4])}"${open?" open":""} style="--c:var(--${k})"><summary><span class="jur">${esc(shortName(x[0]))}<small>${esc(x[1])}${kd?" · "+kd:""}</small></span><span class="law">${esc(x[2])}<small>${esc(typeLabel(x))}</small></span><span class="pill">${esc(x[4])}</span><span class="plus" aria-hidden="true"></span></summary>`+
+  `<div class="body"><div><h3>Key dates</h3>${x[5]=="—"?"<p>—</p>":`<ul class="dates">${dateItems(x[5]).map(t=>`<li>${esc(t).replace(DATE,"<b>$1</b>")}</li>`).join("")}</ul>`}</div>`+
+  `<div><h3>What it covers</h3><p>${esc(x[6])}</p></div><div><h3>Penalty and enforcement</h3><p>${esc(x[7])}</p></div>`+
+  `<div class="src">${x[9]?`<a href="${esc(x[9])}" target="_blank" rel="noopener">Open the official text <span aria-hidden="true">↗</span></a>`:""}<button type="button" class="pin" data-add="${esc(x[0])}" aria-pressed="${on}">${on?"In my places":"Add "+esc(shortName(x[0]))+" to my places"}</button><span>${SRC[x[8]]||esc(x[8])}${x[9]?"":" No official link found."}</span></div></div></details>`;}
+function draw(){const q=$("q").value.trim().toLowerCase(),sc=fM?scope():null,
+  open=new Set([...document.querySelectorAll("#b details[open]")].map(d=>d.dataset.k));
+  const rows=R.filter(x=>(!sc||sc.has(x[0]))&&(!fR||x[1]==fR)&&(!fS||x[4]==fS)&&(!q||x.slice(0,9).join(" ").toLowerCase().includes(q)));
+  $("b").innerHTML=rows.length?rows.map((x,i)=>row(x,i>0&&rows[i-1][0]==x[0],open.has(x[0]+"|"+x[2]))).join(""):`<div class="empty"><b>No entries match</b>A missing jurisdiction means “not checked.” It does not mean “no law.”<br><button type="button" class="clr">Clear filters</button></div>`;
+  $("n").textContent=rows.length==R.length?entries(R.length):rows.length+" of "+R.length;
+  $("clr").hidden=!(fS||fR||fM||q);
+  document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s==fS));
+  document.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r==fR));
+  $("mchip").setAttribute("aria-pressed",fM);
+  $("cards").classList.toggle("on",!!fS);}
+
+function dock(bump){const n=mine.size,el=$("dock");$("mchip").hidden=!n;$("msep").hidden=!n;if(!n){el.hidden=true;return}
+  const sc=scope(),es=R.filter(x=>sc.has(x[0])),inf=es.filter(x=>binding(x,NOW)).length,
+  nx=STOPS.find(s=>when(s)>NOW&&s[4].some(l=>sc.has(fullName(l[0]))));
+  $("dkn").textContent=n;$("dkp").textContent=n==1?"place":"places";$("mcn").textContent=n;
+  $("dks").textContent=entries(es.length)+" · "+inf+(inf==1?" binding law":" binding laws")+" in force";
+  $("dkd").textContent=(nx?"Next date: "+nx[2]:"No fixed dates ahead")+(sc.size>n?" · with EU, national and state levels":"");
+  const was=el.hidden;el.hidden=false;
+  if(!still&&el.animate)el.animate([{opacity:was?0:.6},{opacity:1}],{duration:200,easing:"cubic-bezier(.2,0,.2,1)"});}
+function toggleMine(j){mine.has(j)?mine.delete(j):mine.add(j);if(!mine.size)fM=false;
+  try{localStorage.setItem("alr-places",JSON.stringify([...mine]))}catch(e){}
+  dock();draw();if(G)G.redraw()}
+$("dkv").addEventListener("click",()=>{fM=true;draw();toList()});
+$("dkx").addEventListener("click",()=>{mine.clear();fM=false;try{localStorage.removeItem("alr-places")}catch(e){}dock();draw();if(G)G.redraw()});
+draw();dock();
+
+document.addEventListener("keydown",e=>{if(e.key=="/"&&!e.metaKey&&!e.ctrlKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();$("q").focus()}});
+
+G=(function(){const c=$("g"),x=c.getContext("2d"),D=Math.PI/180,TAU=Math.PI*2,
+  V=(la,lo)=>[Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D),Math.cos(la*D)*Math.cos(lo*D)],
+  M=jur.filter(j=>LL[j]).map((j,i)=>({j,k:topK(j),n:R.filter(r=>r[0]==j).length,v:V(...LL[j]),ph:(i*.618)%1,pop:0})),
+  L=[],GR=[];
+  {let bi=0;for(let r=0;r<100;r++){const la=90-(r+.5)*1.8,n=Math.max(1,Math.round(200*Math.cos(la*D)));
+    for(let k=0;k<n;k++,bi++)if(parseInt(LAND[bi>>2],16)&(8>>(bi&3)))L.push(V(la,-180+(k+.5)*360/n))}}
+  for(let la=-60;la<=60;la+=30){const p=[];for(let lo=0;lo<=360;lo+=6)p.push(V(la,lo));GR.push(p)}
+  for(let lo=0;lo<360;lo+=30){const p=[];for(let la=-90;la<=90;la+=6)p.push(V(la,lo));GR.push(p)}
+  let a=.8,T=.3,va=0,W=0,cx=0,rad=0,drag=null,moved=0,hover=null,pin=null,P=[],raf=0,seen=true,last=0,ca,sa,ct,st,
+      spinEnd=0,spinRate=0,flying=false,flyA=0,flyT=0;
+  function size(){const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth;if(!w)return;c.width=c.height=Math.round(w*d);x.setTransform(d,0,0,d,0,0);W=w;cx=w/2;rad=w*.4}
+  function pr(v){const X=v[0]*ca+v[2]*sa,Z=-v[0]*sa+v[2]*ca;return[cx+X*rad,cx-(v[1]*ct-Z*st)*rad,v[1]*st+Z*ct]}
+  function line(pts){x.beginPath();let pen=false;for(const p of pts){const q=pr(p);if(q[2]>0){pen?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);pen=true}else pen=false}x.stroke()}
+  function disc(fill){x.fillStyle=fill;x.beginPath();x.arc(cx,cx,rad,0,7);x.fill()}
+  function frame(now){raf=0;if(!W)size();if(!W){loop();return}
+    const dt=Math.min(64,now-(last||now));last=now;
+    ca=Math.cos(a);sa=Math.sin(a);ct=Math.cos(T);st=Math.sin(T);x.clearRect(0,0,W,W);
+    disc("#f2f2f2");x.lineWidth=1;x.strokeStyle="#e3e0e2";for(const p of GR)line(p);
+    const s=Math.max(.8,rad/300),bins=[[],[]];for(const v of L){const q=pr(v);if(q[2]>0)bins[q[2]>.35?1:0].push(q)}
+    ["#b3adb1","#6d5e67"].forEach((col,i)=>{x.fillStyle=col;x.beginPath();const r=s*(.8+i*.25);for(const q of bins[i]){x.moveTo(q[0]+r,q[1]);x.arc(q[0],q[1],r,0,7)}x.fill()});
+    x.lineWidth=1.5;x.strokeStyle="#41273c";x.beginPath();x.arc(cx,cx,rad,0,7);x.stroke();
+    P=M.map(m=>({m,q:pr(m.v)})).filter(o=>o.q[2]>.05).sort((p,q)=>p.q[2]-q.q[2]);
+    const t=now/1000,u0=rad/300,hot=hover||pin;
+    for(const o of P){const[h,k,z]=o.q,m=o.m,col=HEX[m.k],hol=m.k=="none",hv=m===hot;
+      if(m.pop){const u=(now-m.pop)/400;if(u<1){x.globalAlpha=(1-u)*z;x.strokeStyle="#231f20";x.lineWidth=2;x.beginPath();x.arc(h,k,(9+u*8)*u0,0,7);x.stroke();x.globalAlpha=1}else m.pop=0}
+      x.globalAlpha=.5+.5*z;const r=Math.max(hv?7:5,(hv?9:6.5)*u0);x.beginPath();x.arc(h,k,r,0,7);
+      if(hol){x.fillStyle="#fff";x.fill();x.strokeStyle="#6d5e67";x.lineWidth=2;x.stroke()}else{x.fillStyle=col;x.fill();x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke()}
+      if(mine.has(m.j)){x.strokeStyle="#231f20";x.lineWidth=2;x.beginPath();x.arc(h,k,r+5*u0,0,7);x.stroke()}
+      x.globalAlpha=1}
+    const fs=Math.max(12,rad/20);x.font='500 '+fs+'px "DIN Pro",Arial,sans-serif';
+    x.textBaseline="middle";x.lineJoin="round";const placed=[],rank=o=>(o.m===hot?4:0)+(mine.has(o.m.j)?2:0)+o.q[2],lab=[...P].sort((p,q)=>rank(q)-rank(p));
+    for(const o of lab){const[h,k,z]=o.q,hv=o.m===hot,sel=mine.has(o.m.j);if(z<.45&&!hv&&!sel)continue;
+      if(placed.some(p=>Math.abs(p[0]-h)<fs*8.5&&Math.abs(p[1]-k)<fs*1.25))continue;placed.push([h,k]);
+      const txt=shortName(o.m.j)+(hv?" · "+entries(o.m.n):""),right=h<cx+rad*.4;x.textAlign=right?"left":"right";
+      const tx=h+(right?1:-1)*13*u0;x.globalAlpha=hv||sel?1:.55+.45*z;x.strokeStyle="#fff";x.lineWidth=4;x.strokeText(txt,tx,k);x.fillStyle="#231f20";x.fillText(txt,tx,k);x.globalAlpha=1}
+    if(!drag){if(now<spinEnd)a+=spinRate*dt;
+      else if(flying){const da=((flyA-a)%TAU+TAU*1.5)%TAU-Math.PI;a+=da*.09;T+=(flyT-T)*.09}
+      else if(Math.abs(va)>.0002){a+=va;va*=.93}
+      else if(!still&&!hover)a+=.0016}
+    loop()}
+  function loop(){if(seen&&!document.hidden&&!raf)raf=requestAnimationFrame(frame)}
+  function near(e){const r=c.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let best=null,bd=e.pointerType=="mouse"?16:28;for(const o of P){const d=Math.hypot(o.q[0]-px,o.q[1]-py);if(d<bd){bd=d;best=o.m}}return best}
+  c.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,a,T,lx:e.clientX};moved=0;va=0;spinEnd=0;flying=false;c.setPointerCapture(e.pointerId);c.style.cursor="grabbing"});
+  c.addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx),Math.abs(e.clientY-drag.y));a=drag.a+dx/rad;va=Math.max(-.04,Math.min(.04,(e.clientX-drag.lx)/rad));drag.lx=e.clientX;
+      if(e.pointerType=="mouse")T=Math.max(-1,Math.min(1,drag.T+(e.clientY-drag.y)/rad))}else{hover=near(e);c.style.cursor=hover?"pointer":"grab"}});
+  c.addEventListener("pointerup",e=>{c.style.cursor="grab";const was=drag;drag=null;if(was&&moved<6){va=0;const m=near(e);if(m){m.pop=performance.now();toggleMine(m.j)}}});
+  c.addEventListener("mousedown",e=>e.preventDefault());
+  c.addEventListener("pointercancel",()=>{drag=null});
+  c.addEventListener("pointerleave",()=>{hover=null});
+  c.addEventListener("keydown",e=>{const k=e.key;if(k=="ArrowLeft")va=-.03;else if(k=="ArrowRight")va=.03;else if(k=="ArrowUp")T=Math.max(-1,T-.08);else if(k=="ArrowDown")T=Math.min(1,T+.08);else return;e.preventDefault()});
+  if("IntersectionObserver" in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;last=0;loop()}).observe(c);
+  document.addEventListener("visibilitychange",()=>{last=0;loop()});
+  addEventListener("resize",()=>{size();loop()});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(loop);
+  size();loop();
+  return{
+    time(i,pop){const now=performance.now();for(const m of M){const k=kindAt(m.j,i),lit=k=="inforce"||k=="partly",was=m.k=="inforce"||m.k=="partly";if(pop&&lit&&!was)m.pop=now;m.k=k}loop()},
+    spin(ms){spinRate=TAU/ms;spinEnd=performance.now()+ms;last=0;loop()},
+    fly(j){const m=j&&M.find(m=>m.j==j);pin=m||null;flying=!!m;if(m){flyA=-LL[j][1]*D;flyT=Math.max(-.6,Math.min(.6,LL[j][0]*D*.6));va=0;spinEnd=0}loop()},
+    redraw:loop};})();
+
+
+{const per=Array(MONTHS).fill(0);R.forEach(x=>{if(x[10]){const d=pd(x[10]),i=(d.getFullYear()-2023)*12+d.getMonth();if(i>=0&&i<MONTHS)per[i]++}});
+  const mx=Math.max(...per);
+  $("hist").innerHTML=per.map((n,i)=>`<i class="${i>NOWI?"fu":""}${i==NOWI?" now":""}" style="--h:${n?Math.max(10,n/mx*100):0}%"></i>`).join("");
+  $("hist").insertAdjacentHTML("beforeend",`<em class="tday" style="--x:${((NOWI+.5)/MONTHS).toFixed(4)}"></em>`);
+  $("tms").max=MONTHS-1;}
+let playing=false,touched=false;
+function setTime(i,pop){tm=i;const t=tAt(i),n=R.filter(x=>binding(x,t)).length,d=new Date(2023,i,1),lab=MN[d.getMonth()]+" "+d.getFullYear(),s=$("tms");
+  s.value=i;s.style.setProperty("--p",(i/(MONTHS-1)*100)+"%");s.setAttribute("aria-valuetext",lab+": "+n+(n==1?" binding law":" binding laws")+" in force");
+  $("tml").textContent=i==NOWI?"Today":lab;$("tmc").textContent=n+(n==1?" binding law":" binding laws")+" in force"+(i>NOWI?", if nothing changes":"");
+  $("n3").textContent=n;$("n3l").textContent=i==NOWI?"Binding laws in force":"Binding laws · "+lab;
+  [...$("hist").querySelectorAll("i")].forEach((b,k)=>{b.classList.toggle("on",k<=i);b.classList.toggle("cur",k==i)});
+  G.time(i,pop)}
+function stop(){playing=false;$("play").classList.remove("on");$("play").setAttribute("aria-label","Play the timeline")}
+function play(){if(playing){stop();return}const to=NOWI,dur=Math.max(1500,to*140);playing=true;$("play").classList.add("on");$("play").setAttribute("aria-label","Pause the timeline");
+  setTime(0);G.spin(dur);const t0=performance.now();
+  (function step(now){if(!playing)return;const k=Math.min(1,(now-t0)/dur),i=Math.round(to*k);if(i!=tm)setTime(i,true);k<1?requestAnimationFrame(step):stop()})(t0)}
+$("play").addEventListener("click",()=>{touched=true;play()});
+$("tms").addEventListener("input",e=>{touched=true;stop();setTime(+e.target.value,true)});
+setTime(NOWI);
+["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,()=>{touched=true},{passive:true,once:true}));
+if(!still)setTimeout(()=>{if(!touched&&!document.hidden&&scrollY<120)play()},1300);
+</script>

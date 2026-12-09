@@ -216,6 +216,7 @@ a.clip{color:inherit;text-decoration:underline;text-decoration-color:var(--rule)
 .fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .fgrid img{width:100%;display:block;border-radius:8px;box-shadow:var(--shadow);aspect-ratio:16/10;object-fit:cover;object-position:top}
 .fgrid img.big{grid-column:1/-1;aspect-ratio:16/10}
+.fgrid a.fbig{grid-column:1/-1}
 @media(max-width:820px){.feature{grid-template-columns:1fr}.feature.alt .ftxt{order:0}.fstats{grid-template-columns:1fr 1fr 1fr}}
 .cols1{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,6vw,64px)}.cols1>*,#oncamera,#writing{min-width:0}
 .book{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:clamp(22px,4vw,48px);align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,3vw,36px)}
@@ -363,7 +364,7 @@ details.more-facts summary::after{content:" +"}details.more-facts[open] summary:
   <div class="sec-head">
     <span class="slug">Selected work</span>
     <h2>Stories a reader can <em>operate.</em></h2>
-    <p class="lede">My strongest work gives the reader something to do with real data. I did the research, the writing and the build for each of these four.</p>
+    <p class="lede">My strongest work gives the reader something to do with real data. I did the research, the writing and the build for each of these.</p>
   </div>
 
   <article class="feature">
@@ -402,6 +403,23 @@ details.more-facts summary::after{content:" +"}details.more-facts[open] summary:
       <button class="embed-go" type="button">▶ Use it here</button>
       <span class="embed-note">Interactive · scroll inside the frame</span>
     </div></div>
+  </article>
+
+  <article class="feature"><div class="ftxt">
+      <span class="slug">Data stories · December 2026</span>
+      <h3>Three Public-Data Stories</h3>
+      <div class="fig">3<small>interactive pages from official statistics and law</small></div>
+      <dl>
+        <div><dt>Three in a Hundred</dt><dd>U.S. Census data on small businesses and AI. Nearly a quarter of firms with one to four employees now use AI, and only 3 in 100 of them brought in a vendor or consultant to set it up. <a href="work/census-ai/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Open ↗</a></dd></div>
+        <div><dt>Small Firms in ANZ and Asia</dt><dd>Official statistics from Australia, New Zealand, Singapore and India. In Australia, 1 in 17 businesses with fewer than five staff had a formal cyber security policy. <a href="work/apac-small-firms/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Open ↗</a></dd></div>
+        <div><dt>AI Law Register</dt><dd>59 entries across 41 jurisdictions, each checked against the official text, with a turning globe, a timeline and a countdown to the next law. <a href="work/ai-law-register/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Open ↗</a></dd></div>
+      </dl>
+    </div>
+    <div class="fgrid">
+      <a class="fbig" href="work/census-ai/" target="_blank" rel="noopener"><img class="big" src="img/census-ai.jpg" alt="Three in a Hundred: only 3 in 100 small businesses using AI brought in a vendor or consultant" loading="lazy"></a>
+      <a href="work/apac-small-firms/" target="_blank" rel="noopener"><img src="img/apac.jpg" alt="Small Firms in ANZ and Asia: 1 in 17 small Australian businesses had a formal cyber security policy" loading="lazy"></a>
+      <a href="work/ai-law-register/" target="_blank" rel="noopener"><img src="img/ai-law.jpg" alt="AI Law Register with a globe of AI laws by jurisdiction" loading="lazy"></a>
+    </div>
   </article>
 
   <article class="feature"><div class="ftxt">
